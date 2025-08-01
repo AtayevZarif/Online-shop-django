@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand bg-primary justify-content-center" style="padding-left: 80px; padding-right: 80px;">
+    <a class="navbar-brand main-heading text-white" href="{% url 'index' %}">&nbsp; &nbsp; My shop</a>
+    
+    {% if request.user.is_authenticated %}
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        {% if ctgs is not None %}
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button"data-bs-toggle="dropdown" aria-expanded="false">
+                            Mahsulotlar
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{% url 'index' %}"> All </a></li>
+                            
+                            {% for ctg in ctgs %}
+                                <li><a class="dropdown-item" href="{% url 'index' %}?filter_ctg={{ctg.slug}}"> {{ ctg.name|capfirst }} </a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        {% endif %}
+    {% endif %}
+        
+    <div class="collapse navbar-collapse text-center" id="navbarNavDropdown">        
+        <ul class="navbar-nav ms-auto">
+            {% if request.user.is_authenticated %}
+                <li class="nav-item"><a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'logout' %}">Logout</a></li>
+                &nbsp; &nbsp; &nbsp;
+                <li class="nav-item">
+                    <a type="button" role="button" href="{% url 'cart' %}" class="btn btn-primary"> 
+                        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                        </a>
+                </li>
+            {% else %}
+                <li class="nav-item"><a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'register' %}">Register</a></li>
+                <li class="nav-item"><a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'login' %}">Login</a></li>
+            {% endif %}
+
+            &nbsp; &nbsp; &nbsp;
+        </ul>
+    </div>
+</nav>

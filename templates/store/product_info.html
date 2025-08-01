@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="container">
+        <main class="pt-5">
+            <a href="{% url 'index' %}"><button type="button" style="font-weight: 500;" class="btn btn-primary"><i class="fa-solid fa-arrow-left-long"></i> Back</button></a>
+            <div class="row g-3 mt-3">
+                <div class="col-md-5 col-lg-5 order-md-first bg-light">
+                    <img class="img-fluid mx-auto d-block" alt="Responsive image" src="{{product.image.url}}"> <!-- Product image -->
+                </div>
+                <div class="col-md-7 col-lg-7 ps-md-3 ps-lg-5">
+                    <h1 class="mb-0 h4"> {{ product.title }}</h1>
+                    <hr>
+                    <br>
+                    <p> {{product.description}} </p>
+                    <div class="border">
+                        <div class="col border-bottom">
+                            <div class="row p-3">
+                                <div class="col-6"> Price </div>
+                                <div class="col-6 text-end h4 fw-bold">$<span class="h4 fw-bold" id="price">{{product.price}}</span></div>
+                            </div>
+                        </div>
+                        <div class="col border-bottom">
+                            <div class="row p-3">
+                                <div class="col-6"> Total </div>
+                                <div class="col-6 text-end"><span class="h4 fw-bold" id="total-price"></span></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <form method="post" class="row p-3">
+                                {% csrf_token %}
+                                <div class="col-6">
+                                    <label for="quantity">Quantity</label>
+                                    &nbsp; 
+                                    <input name="quantity" min="1" id="quantity" value="{{ quantity }}" type="number">             
+                                </div>
+                                <div class="col-6 text-end">
+                                    <button type="submit" id="add-button" class="btn btn-secondary btn-sm">
+                                        Add to cart 
+                                    </button> 
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <br>
+    </div>
+    <script>
+        let quantity = document.getElementById("quantity")
+        let totalPrice = document.getElementById("total-price")
+        let price = Number(document.getElementById("price").textContent)
+        
+        let changeTotalPrice = () => totalPrice.innerHTML = `$ ${(Number(quantity.value).toFixed() * price).toFixed(2)}`
+        changeTotalPrice()
+
+        quantity.addEventListener("change", () => {
+            if (Number(quantity.value) >= 1){
+                if (!Number.isInteger(Number(quantity.value))){
+                    quantity.value = Number(quantity.value).toFixed()
+                }
+                changeTotalPrice()
+            }
+            else{
+                quantity.value = 1
+                changeTotalPrice()
+            }
+        })
+    </script>
+{% endblock %}

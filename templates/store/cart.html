@@ -1,0 +1,60 @@
+{% extends 'base.html' %} 
+
+{% load static %}
+
+{% block content %}
+    <main class="pt-3">
+        <div class="container">
+            <a href="{% url 'index' %}"><button type="button" class="btn btn-primary">Back</button></a>
+            <h1 class="h3 mt-4"> Shopping cart </h1>
+            <hr>
+            <br>
+            {% if products_in_cart_general %}
+                {% for product in products_in_cart_general %}
+                    <div class="row mb-4 border product-item">
+                        <div class="col-lg-2 bg-light p-0 w-5" style="background-image: url({{product.image.url}}); background-size: cover;"></div>
+                        <div class="col-md-9 col-lg-10 ps-md-3 ps-lg-10">
+                            <div class="border">
+                                <div class="col border-bottom">
+                                    <div class="row p-3">
+                                        <h1 class="col-6 h5 pt-2 text-reset text-danger">{{product.title}}</h1>
+
+                                        <div class="col-6 text-end"><span class="h6 fw-bold">${{ product.price }}</span></div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <div class="d-flex justify-content-between">
+                                                <h4>Quantity: {{ product.quantity }}</h4>
+                                                <h4>Total: $ {{ product.total_price }}</h4>
+                                            </div>
+                                            <br> 
+                                            <br>
+                                            <a class="color-primary" href="{% url 'product_info' product.id %}">
+                                                <button type="button" id="update-button" class="btn btn-primary btn-sm update-button">
+                                                    Update
+                                                </button>
+                                            </a>
+                                            &nbsp;
+                                            <a href="{% url 'delete_product' product.id %}">
+                                                <button type="button" id="delete-button" class="btn btn-danger btn-sm delete-button">
+                                                    Delete
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <div class="col-12 text-end">
+                    <div class="h3 fw-bold"> Total: ${{ total }}<div id="total" class="d-inline-flex"> <!-- cart.get_total --> </div>
+                </div>
+            {% else %}
+                <h2 class="text-center">You haven't any product in cart</h2>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}
